@@ -1,0 +1,84 @@
+.ui-card {
+    border-radius: 18px;
+    overflow: hidden;
+    border: none;
+}
+
+.display-6 {
+    font-size: 28px;
+}
+
+.form-control {
+    background: #f6f7fb;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+    box-shadow: none;
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 6px rgba(99, 102, 241, 0.06);
+    border-color: rgba(99, 102, 241, 0.5);
+}
+
+.priority-row {
+    padding-left: 6px;
+}
+
+.priority-btn {
+    padding: 10px 28px;
+    border-radius: 16px;
+    background: transparent;
+    border-style: dashed;
+    border-width: 2px;
+    font-weight: 600;
+    min-width: 110px;
+    text-align: center;
+    cursor: pointer;
+}
+
+
+.priority-high {
+    color: #d9534f;
+    border-color: rgba(217, 83, 79, 0.9);
+    box-shadow: none;
+}
+
+.priority-medium {
+    color: #f0ad4e;
+    border-color: rgba(240, 173, 78, 0.9);
+}
+
+.priority-low {
+    color: #28a745;
+    border-color: rgba(40, 167, 69, 0.9);
+}
+
+.priority-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(18, 18, 18, 0.06);
+}
+
+.btn-add {
+    background: linear-gradient(90deg, #5b47ff, #4b3ae6);
+    color: #fff;
+    border: none;
+    border-radius: 12px;
+    padding: 14px 20px;
+    font-weight: 600;
+    box-shadow: 0 8px 30px rgba(75, 58, 230, 0.18);
+}
+
+.form-control-lg {
+    padding: 14px 20px;
+    font-size: 0.95rem;
+}
+
+@media (max-width: 480px) {
+    .priority-btn {
+        min-width: 84px;
+        padding: 8px 12px;
+    }
+
+    .display-6 {
+        font-size: 22px;
+    }
+}
