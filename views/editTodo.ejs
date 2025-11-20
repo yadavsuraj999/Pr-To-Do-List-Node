@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>To-Do-List</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="/assets/css/style.css" />
+</head>
+
+<body class="bg-light">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card ui-card shadow-lg">
+                    <div class="card-body p-5">
+                        <h1 class="text-center display-6 fw-bold mb-4">TO-DO-LIST</h1>
+
+                        <form action="/edit-task" method="post">
+                            <input type="hidden" name="id" value="<%= task.id %>">
+
+                            <div class="mb-4">
+                                <label class="form-label small">Task Name</label>
+                                <input type="text" value="<%= task.taskname %>" name="taskname" class="form-control form-control-lg rounded-pill"
+                                    placeholder="Enter task name...">
+                            </div>
+
+                            <div class="mb-4">
+                                <label class="form-label small text-muted">Description</label>
+                                <textarea  name="taskdes" class="form-control form-control-lg rounded-3" rows="5"
+                                    placeholder="Enter task description..."><%= task.taskdes  %></textarea>
+                            </div>
+
+                            <div class="mb-4 ">
+                                <label class="form-label small text-muted d-block mb-2">Priority Level</label>
+                                <select class="w-100 p-2" name="priority" id="taskpriority">
+                                    <option value="">select priroity</option>
+                                    <option <%= task.priority == "high" ? "selected" : "" %> value="high">High</option>
+                                    <option <%= task.priority == "medium" ? "selected" : "" %> value="medium">Medium</option>
+                                    <option <%= task.priority == "low" ? "selected" : "" %> value="low">Low</option>
+                                </select>
+                            </div>
+
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-add btn-lg shadow">Update task</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
