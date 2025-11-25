@@ -8,6 +8,7 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="/assets/css/style.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
 
 
 </head>
@@ -23,19 +24,19 @@
                         <form action="/addtask" method="post">
                             <div class="mb-4">
                                 <label class="form-label small">Task Name</label>
-                                <input type="text" id="taskname" name="taskname" class="form-control form-control-lg rounded-pill"
-                                    placeholder="Enter task name...">
+                                <input type="text" id="taskname" name="taskname"
+                                    class="form-control form-control-lg rounded-pill" placeholder="Enter task name...">
                             </div>
 
                             <div class="mb-4">
                                 <label class="form-label small text-muted">Description</label>
-                                <textarea name="taskdes" id="taskdes" class="form-control form-control-lg rounded-3" rows="5"
-                                    placeholder="Enter task description..."></textarea>
+                                <textarea name="taskdes" id="taskdes" class="form-control form-control-lg rounded-3"
+                                    rows="5" placeholder="Enter task description..."></textarea>
                             </div>
 
                             <div class="mb-4 ">
                                 <label class="form-label small text-muted d-block mb-2">Priority Level</label>
-                                <select class="w-100 p-2" id="priority" name="priority" id="taskpriority">
+                                <select class="w-100 p-2 rounded-3 form-control" id="priority" name="priority">
                                     <option value="">select priority</option>
                                     <option value="high">High</option>
                                     <option value="medium">Medium</option>
@@ -52,49 +53,93 @@
             </div>
         </div>
 
-        <div class="mt-5">
-              <h2 class="text-center">Your Task</h2>
-        </div>
-        <div class="mt-5 d-flex flex-wrap align-items-center" style="width: full;">
-            <% todos.forEach((todo, idx)=> { %>
-                <div class="bg-white rounded-3 shadow-sm me-3 p-4 mb-4 w-100" style="border-radius: 12px;">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <h5 class="mb-0 text-capitalize fw-bold">
-                            <%= todo.taskname %>
-                        </h5>
+        <% if (todos.length> 0) { %>
+            <div class="mt-5">
+                <h2 class="text-center">Your Task</h2>
+            </div>
+            <div class="mt-5 d-flex flex-wrap align-items-center" style="width: full;">
+                <% todos.forEach((todo, idx)=> { %>
+                    <div class="bg-white rounded-3 shadow-sm me-3 p-4 mb-4 w-100">
+                        <div class="d-flex justify-content-between align-items-center mb-2">
+                            <h5 class="mb-0 text-capitalize fw-bold">
+                                <%= todo.taskname %>
+                            </h5>
 
-                        <% if (todo.priority==="high" ) { %>
-                            <span class="badge bg-danger text-capitalize">
-                                <%= todo.priority %>
-                            </span>
-                            <% } else if (todo.priority==="medium" ) { %>
-                                <span class="badge bg-warning text-dark text-capitalize">
+                            <% if (todo.priority==="high" ) { %>
+                                <span class="badge bg-danger text-capitalize">
                                     <%= todo.priority %>
                                 </span>
-                                <% } else { %>
-                                    <span class="badge bg-success text-capitalize">
+                                <% } else if (todo.priority==="medium" ) { %>
+                                    <span class="badge bg-warning text-dark text-capitalize">
                                         <%= todo.priority %>
                                     </span>
-                                    <% } %>
+                                    <% } else { %>
+                                        <span class="badge bg-success text-capitalize">
+                                            <%= todo.priority %>
+                                        </span>
+                                        <% } %>
+                        </div>
+
+                        <p class="text-muted mb-3">
+                            <%= todo.taskdes %>
+                        </p>
+
+                        <div class="d-flex justify-content-center gap-3">
+                            <a href="/edit-task?taskId=<%= todo.id %>" class="btn btn-primary btn-sm">Edit</a>
+                            <a href="/task-delete?taskId=<%= todo.id %>" class="btn btn-danger btn-sm">Delete</a>
+                        </div>
                     </div>
-
-                    <p class="text-muted mb-3">
-                        <%= todo.taskdes %>
-                    </p>
-
-                    <div class="d-flex justify-content-center gap-3">
-                        <a href="/edit-task?taskId=<%= todo.id %>" class="btn btn-primary btn-sm ">Edit</a>
-                        <a href="/task-delete?taskId=<%= todo.id %>" class="btn btn-danger btn-sm">Delete</a>
+                    <% }) %>
+            </div>
+            <% } else { %>
+                <div class="text-center py-5 opacity-75">
+                    <div class="bg-white border  rounded-4 p-5 mx-auto shadow"
+                        style="max-width: 500px;">
+                        <i class="bi bi-card-checklist text-secondary mb-3 fs-1"></i>
+                        <p class="text-secondary fs-5">
+                            No tasks available. Add one to get started.
+                        </p>
                     </div>
                 </div>
-                <% }) %>
-        </div>
+
+                <% } %>
+
 
 
     </div>
 
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
         crossorigin="anonymous"></script>
+
+    <script>
+        const form = document.querySelector("form");
+
+        form.addEventListener("submit", function (e) {
+            let taskname = document.getElementById("taskname").value.trim();
+            let taskdes = document.getElementById("taskdes").value.trim();
+            let priority = document.getElementById("priority").value.trim();
+
+            if (!taskname) {
+                e.preventDefault();
+                Swal.fire("Please enter a task name!");
+                return;
+            }
+
+            if (!taskdes) {
+                e.preventDefault();
+                Swal.fire("Please enter a description!");
+                return;
+            }
+
+            if (!priority) {
+                e.preventDefault();
+                Swal.fire("Please select a priority!");
+                return;
+            }
+        });
+    </script>
+
 </body>
 
 </html>

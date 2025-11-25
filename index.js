@@ -21,18 +21,7 @@ app.get("/", (req, res) => {
 })
 
 app.post("/addtask", (req, res) => {
-
     console.log(req.body);
-    if(req.body.taskname.trim() == ""){
-        return res.redirect("/")
-    }
-    if(req.body.taskdes.trim() == ""){
-        return res.redirect("/")
-    }
-    if(req.body.priority.trim() == ""){
-        return res.redirect("/")
-    }
-
     todos.push({
         ...req.body,
         id: Date.now()
@@ -57,10 +46,9 @@ app.get("/edit-task", (req, res) => {
 })
 
 app.post("/edit-task", (req, res) => {
-    console.log(req.body);
     let editIdx = req.body.id
-    let editTask = todos.findIndex((task)=>{
-       return task.id == editIdx
+    let editTask = todos.findIndex((task) => {
+        return task.id == editIdx
     })
 
     todos[editTask] = req.body
